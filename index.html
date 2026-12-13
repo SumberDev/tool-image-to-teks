@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image To Text_SR</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <!-- Core Scripts -->
+    <script src="https://unpkg.com/tesseract.js@v4.1.1/dist/tesseract.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Word Export Libraries -->
+<script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  </head>
+  <body>
+    <div class="container">
+      <!-- Logo -->
+      <div class="logo-container">
+        <a href="https://sumberdev.com/">
+          <img src="logo.png" alt="Simbah Research Logo" class="logo">
+        </a>
+      </div>
+
+      <h1>"Image to Text Converter"</h1>
+
+      <div class="upload-section">
+        <input type="file" id="imageInput" accept="image/*" multiple />
+        <label for="imageInput" class="upload-btn">Upload Images</label>
+        <div id="previewContainer" class="preview-grid"></div>
+        <div class="action-buttons">
+          <button class="btn primary" id="generateBtn">Generate All Text</button>
+          <button class="btn primary" id="clearBtn">Clear All</button>
+        </div>
+      </div>
+
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Processing images...</p>
+        <div class="progress-bar">
+          <div class="progress"></div>
+        </div>
+        <p class="progress-text">0% Complete</p>
+      </div>
+
+      <div class="result-section">
+        <div class="result-header">
+          <div class="view-mode">
+            <button class="btn mode-btn active" data-mode="plain">Preview Text</button>
+  
+          </div>
+        </div>
+        
+        <div class="editor-container">
+          <textarea id="resultText" readonly></textarea>
+          <div id="formattedResult" class="formatted-view" contenteditable="true" style="display: none;"></div>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn" id="copyBtn">Copy</button>
+          <div class="dropdown">
+            <button class="btn dropdown-toggle" id="downloadBtn">Download</button>
+            <div class="dropdown-content">
+              <button id="downloadPdfBtn">PDF</button>
+              <button id="downloadWordBtn">Word (.docx)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const downloadBtn = document.getElementById('downloadBtn');
+      const dropdownContent = document.querySelector('.dropdown-content');
+      
+      // Buat overlay element
+      const overlay = document.createElement('div');
+      overlay.className = 'dropdown-overlay';
+      document.body.appendChild(overlay);
+    
+      downloadBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        dropdownContent.classList.toggle('show');
+        overlay.classList.toggle('show');
+      });
+    
+      // Tutup dropdown ketika overlay diklik
+      overlay.addEventListener('click', function() {
+        dropdownContent.classList.remove('show');
+        overlay.classList.remove('show');
+      });
+    
+      // Tutup dropdown ketika tombol dipilih
+      const dropdownButtons = dropdownContent.querySelectorAll('button');
+      dropdownButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          dropdownContent.classList.remove('show');
+          overlay.classList.remove('show');
+        });
+      });
+    });
+    </script>
+
+<footer>
+  <div class="footer-content">
+    <div><p>Follow Us :</p></div>
+    <div class="social-media">
+      <a href="https://www.instagram.com/ihfan_sholih"><i class="fab fa-instagram instagram-color"></i></a>
+      <a href="https://youtube.com/@simbahresearch?si=5WsqbvSSUQHdi7ji"><i class="fab fa-youtube youtube-color"></i></a>
+      <a href="https://www.tiktok.com/@simbah_research?_t=8rQs4AaMY4n&_r=1"><i class="fab fa-tiktok tiktok-color"></i></a>
+      <a href="https://www.facebook.com/share/19VHrsG2ou/?mibextid=JRoKGi"><i class="fab fa-facebook facebook-color"></i></a>
+    </div>
+    <p>&copy; 2025 | <a href="https://sumberdev.com/">Simbah Research</a></p>
+  </div>
+</footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
